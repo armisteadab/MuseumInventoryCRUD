@@ -1,0 +1,46 @@
+@model IEnumerable<MuseumInventoryCRUD.Models.InventoryItem>
+
+@{
+    ViewData["Title"] = "Inventory Items";
+}
+
+<h1>Inventory Items</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.InvUPC)</th>
+            <th>@Html.DisplayNameFor(model => model.InvName)</th>
+            <th>@Html.DisplayNameFor(model => model.InvType)</th>
+            <th>@Html.DisplayNameFor(model => model.Vendor)</th>
+            <th>@Html.DisplayNameFor(model => model.Department)</th>
+            <th>@Html.DisplayNameFor(model => model.InvPrice)</th>
+            <th>@Html.DisplayNameFor(model => model.InvCost)</th>
+            <th>@Html.DisplayNameFor(model => model.OnHandQuantity)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.InvUPC)</td>
+                <td>@Html.DisplayFor(modelItem => item.InvName)</td>
+                <td>@Html.DisplayFor(modelItem => item.InvType)</td>
+                <td>@Html.DisplayFor(modelItem => item.Vendor)</td>
+                <td>@Html.DisplayFor(modelItem => item.Department)</td>
+                <td>@Html.DisplayFor(modelItem => item.InvPrice)</td>
+                <td>@Html.DisplayFor(modelItem => item.InvCost)</td>
+                <td>@Html.DisplayFor(modelItem => item.OnHandQuantity)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.InvUPC" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.InvUPC" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.InvUPC" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

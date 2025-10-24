@@ -1,0 +1,88 @@
+@model MuseumInventoryCRUD.Models.InventoryItem
+
+@{
+    ViewData["Title"] = "Edit Inventory Item";
+}
+
+<h1>Edit Inventory Item</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" />
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="InvUPC" class="control-label"></label>
+                <input asp-for="InvUPC" class="form-control" readonly />
+                <span asp-validation-for="InvUPC" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="InvName" class="control-label"></label>
+                <input asp-for="InvName" class="form-control" />
+                <span asp-validation-for="InvName" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="InvType" class="control-label"></label>
+                <select asp-for="InvType" class="form-control">
+                    <option value="">-- Select Item Type --</option>
+                    @foreach (var itemType in ViewBag.ItemTypes as List<string>)
+                    {
+                        <option value="@itemType">@itemType</option>
+                    }
+                </select>
+                <span asp-validation-for="InvType" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Vendor" class="control-label"></label>
+                <select asp-for="Vendor" class="form-control">
+                    <option value="">-- Select Vendor --</option>
+                    @foreach (var vendor in ViewBag.Vendors as List<string>)
+                    {
+                        <option value="@vendor">@vendor</option>
+                    }
+                </select>
+                <span asp-validation-for="Vendor" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Department" class="control-label"></label>
+                <input asp-for="Department" class="form-control" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="InvPrice" class="control-label"></label>
+                <input asp-for="InvPrice" class="form-control" />
+                <span asp-validation-for="InvPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="InvCost" class="control-label"></label>
+                <input asp-for="InvCost" class="form-control" />
+                <span asp-validation-for="InvCost" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="OnHandQuantity" class="control-label"></label>
+                <input asp-for="OnHandQuantity" class="form-control" />
+                <span asp-validation-for="OnHandQuantity" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="InvNotes" class="control-label"></label>
+                <input asp-for="InvNotes" class="form-control" />
+                <span asp-validation-for="InvNotes" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

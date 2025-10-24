@@ -1,0 +1,46 @@
+@model MuseumInventoryCRUD.Models.InventoryItem
+
+@{
+    ViewData["Title"] = "Inventory Item Details";
+}
+
+<h1>Inventory Item Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InvUPC)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.InvUPC)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InvName)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.InvName)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InvType)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.InvType)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Vendor)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Vendor)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Department)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Department)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InvPrice)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.InvPrice)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InvCost)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.InvCost)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.OnHandQuantity)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.OnHandQuantity)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InvNotes)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.InvNotes)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.InvUPC" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
